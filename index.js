@@ -1,5 +1,12 @@
 'use strict';
 
+class GenCssIdentifierError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'GenCssIdentifierError';
+  }
+}
+
 module.exports = class Generator {
   /**
    *
@@ -15,7 +22,7 @@ module.exports = class Generator {
     }
     alphabet = alphabet.map(el => el+'');
     if (!alphabet.length || alphabet.some(el => !el)) {
-      throw new Error('alphabet must contain at least one non-empty character');
+      throw new GenCssIdentifierError('alphabet must contain at least one non-empty character');
     }
 
     this._prefix = prefix ?? '';
@@ -31,7 +38,7 @@ module.exports = class Generator {
     if (this._not_starts_with.size) {
       this._first_start_el = alphabet.find(el => !this._not_starts_with.has(el));
       if (this._first_start_el === undefined) {
-        throw new Error('notStartsWith excludes every character of the alphabet');
+        throw new GenCssIdentifierError('notStartsWith excludes every character of the alphabet');
       }
       this._add_decorator_for_link_list();
     } else {
@@ -182,6 +189,8 @@ module.exports = class Generator {
     return this._curr.join('');
   }
 };
+
+module.exports.GenCssIdentifierError = GenCssIdentifierError;
 
 
 class Link_list {

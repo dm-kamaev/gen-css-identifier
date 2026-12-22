@@ -82,6 +82,20 @@ console.log(genId.next()); // prefix-a
 console.log(genId.next()); // prefix-b
 ```
 
+### Errors
+Constructor validation throws `GenCssIdentifierError` (extends `Error`). It is part of the public API, so you can catch and check it:
+```js
+const GenCssIdentifier = require('@ignis-web/gen-css-identifier');
+const { GenCssIdentifierError } = GenCssIdentifier;
+
+try {
+  new GenCssIdentifier([]); // alphabet must contain at least one non-empty character
+} catch (err) {
+  err instanceof GenCssIdentifierError; // true
+  err.name; // GenCssIdentifierError
+}
+```
+
 ### Algorithm
 In algorithm of work not contain magics or difficult cryptographic methods. Library is applies the approach as in calculus systems (for example, decimal system). The next identifier equals previous plus one, but instead of digits (0...9) we use characters of alphabet.
 

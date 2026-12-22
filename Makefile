@@ -1,7 +1,10 @@
-.PHONY: test lint create_badges publish
+.PHONY: test test_types lint create_badges publish
 
 test:
 	npx jest --coverage
+
+test_types:
+	npx tsc --noEmit -p tsconfig.type-tests.json
 
 lint:
 	npx eslint .

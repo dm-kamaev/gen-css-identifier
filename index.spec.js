@@ -1,6 +1,7 @@
 'use strict';
 
 const Generator = require('./index');
+const { GenCssIdentifierError } = Generator;
 
 expect.extend({
   toBeDistinct(received) {
@@ -150,8 +151,8 @@ describe('[GeneratorClassName.js]', function () {
 
 
   it('throws on empty alphabet', function () {
-    expect(() => new Generator([])).toThrow();
-    expect(() => new Generator([''])).toThrow();
+    expect(() => new Generator([])).toThrow(GenCssIdentifierError);
+    expect(() => new Generator([''])).toThrow(GenCssIdentifierError);
   });
 
 
@@ -168,7 +169,7 @@ describe('[GeneratorClassName.js]', function () {
 
 
   it('not starts with: throws when whole alphabet is excluded', function () {
-    expect(() => new Generator('ab', { notStartsWith: 'ab' })).toThrow();
+    expect(() => new Generator('ab', { notStartsWith: 'ab' })).toThrow(GenCssIdentifierError);
   });
 
 

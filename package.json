@@ -1,10 +1,12 @@
 {
   "name": "@ignis-web/gen-css-identifier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Generates short and unique identifiers for css class names and dom ids by counting over a custom alphabet (like a positional number system). Unlimited output at minimal cost of CPU — identifier length depends only on alphabet size. Supports prefix, except-list filtering, stable getFor(key) mapping and notStartsWith so identifiers obey the W3C rule that a css class or id can't start with a digit. Zero dependencies, works in Node.js and browsers. Used by @ignis-web/server-component.",
   "main": "index.js",
+  "types": "index.d.ts",
   "files": [
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
   "scripts": {
     "test": "make test",
@@ -16,7 +18,8 @@
     "eslint": "10.17.0",
     "eslint-plugin-unicorn": "81.0.2",
     "globals": "17.15.1",
-    "jest": "30.5.2"
+    "jest": "30.5.2",
+    "typescript": "5.9.3"
   },
   "keywords": [
     "css",
