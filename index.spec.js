@@ -137,4 +137,78 @@ describe('[GeneratorClassName.js]', function () {
   });
 
 
+  it('getFor returns generated id for prototype-like keys', function () {
+    const generator = new Generator('abc');
+    const id = generator.getFor('toString');
+    expect(typeof id).toBe('string');
+    expect(id).toBe('a');
+    expect(generator.getFor('toString')).toBe(id);
+    expect(typeof generator.getFor('constructor')).toBe('string');
+    expect(typeof generator.getFor('__proto__')).toBe('string');
+    expect(generator.getFor('__proto__')).toBe('c');
+  });
+
+
+  it('throws on empty alphabet', function () {
+    expect(() => new Generator([])).toThrow();
+    expect(() => new Generator([''])).toThrow();
+  });
+
+
+  it('not starts with: forbidden head char never leads an identifier', function () {
+    const list = [];
+    const generator = new Generator('ab01', { notStartsWith: 'a' });
+    for (let i = 0; i < 500; i++) {
+      const value = generator.next();
+      expect(value[0]).not.toBe('a');
+      list.push(value);
+    }
+    expect(list).toBeDistinct();
+  });
+
+
+  it('not starts with: throws when whole alphabet is excluded', function () {
+    expect(() => new Generator('ab', { notStartsWith: 'ab' })).toThrow();
+  });
+
+
+  it('except: string argument filters one identifier, not its characters', function () {
+    const list = [];
+    const generator = new Generator('abc').except('ab');
+    for (let i = 0; i < 20; i++) {
+      list.push(generator.next());
+    }
+    expect(list).not.toContain('ab');
+    expect(list).toContain('a');
+    expect(list).toContain('b');
+    expect(list).toBeDistinct();
+  });
+
+
+  it('except: matches prefixed identifiers when prefix is set', function () {
+    const list = [];
+    const generator = new Generator('abc', { prefix: 'p-' }).except(['p-b']);
+    for (let i = 0; i < 10; i++) {
+      list.push(generator.next());
+    }
+    expect(list).not.toContain('p-b');
+    expect(list).toContain('p-a');
+    expect(list).toBeDistinct();
+  });
+
+
+  it('except: repeated calls accumulate', function () {
+    const generator = new Generator('abc').except(['a']).except(['b']);
+    expect(generator.next()).toBe('c');
+  });
+
+
+  it('works with prototype-polluting alphabet chars', function () {
+    const generator = new Generator(['__proto__', 'a']);
+    expect(generator.next()).toBe('__proto__');
+    expect(generator.next()).toBe('a');
+    expect(generator.next()).toBe('__proto____proto__');
+  });
+
+
 });

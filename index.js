@@ -13,6 +13,10 @@ module.exports = class Generator {
     if (typeof alphabet === 'string') {
       alphabet = alphabet.split('');
     }
+    alphabet = alphabet.map(el => el+'');
+    if (!alphabet.length || alphabet.some(el => !el)) {
+      throw new Error('alphabet must contain at least one non-empty character');
+    }
 
     this._prefix = prefix ?? '';
 
@@ -22,21 +26,30 @@ module.exports = class Generator {
 
     this._not_starts_with = new Set(notStartsWith ?? []);
 
-    this._link_list = new Link_list(alphabet.map(el => el+''));
+    this._link_list = new Link_list(alphabet);
 
     if (this._not_starts_with.size) {
+      this._first_start_el = alphabet.find(el => !this._not_starts_with.has(el));
+      if (this._first_start_el === undefined) {
+        throw new Error('notStartsWith excludes every character of the alphabet');
+      }
       this._add_decorator_for_link_list();
+    } else {
+      this._first_start_el = alphabet[0];
     }
 
     this._curr = [];
     this._pos = 0;
 
     this._except = new Set();
-    this._cache = {};
+    this._cache = new Map();
   }
 
   except(except) {
-    this._except = new Set(except);
+    const list = typeof except === 'string' ? [except] : except;
+    for (const item of list) {
+      this._except.add(item);
+    }
     return this;
   }
 
@@ -45,7 +58,7 @@ module.exports = class Generator {
       let result;
       do {
         result = this._next();
-      } while (this._except.has(result));
+      } while (this._except.has(result) || this._except.has(this._prefix+result));
       return this._prefix+result;
     } else {
       return this._prefix + this._next();
@@ -54,11 +67,12 @@ module.exports = class Generator {
 
 
   getFor(key) {
-    const result = this._cache[key];
-    if (result) {
-      return result;
+    if (this._cache.has(key)) {
+      return this._cache.get(key);
     }
-    return this._cache[key] = this.next();
+    const result = this.next();
+    this._cache.set(key, result);
+    return result;
   }
 
   _next() {
@@ -93,7 +107,7 @@ module.exports = class Generator {
   _add_letter() {
     const link_list = this._link_list;
     const head_el = link_list.get_head();
-    this._curr.unshift(head_el);
+    this._curr.unshift(this._first_start_el);
     this._curr.forEach((el, i) => {
       if (i === 0) {
         return;
@@ -172,7 +186,7 @@ module.exports = class Generator {
 
 class Link_list {
   constructor(list) {
-    this._hash = {};
+    this._hash = Object.create(null);
     list.forEach((el, i) => {
       this._hash[el] = list[i+1] || null;
     });

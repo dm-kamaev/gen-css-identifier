@@ -1,6 +1,6 @@
 # Generation css identifier
 
-[![Actions Status](https://github.com/dm-kamaev/gen-css-identifier/workflows/Build/badge.svg)](https://github.com/dm-kamaev/gen-css-identifier/actions)![Coverage](https://github.com/dm-kamaev/gen-css-identifier/blob/master/badges/coverage.svg?v1)
+[![npm version](https://img.shields.io/npm/v/@ignis-web/gen-css-identifier.svg)](https://www.npmjs.com/package/@ignis-web/gen-css-identifier) [![Build](https://github.com/dm-kamaev/gen-css-identifier/actions/workflows/github-actions.yml/badge.svg)](https://github.com/dm-kamaev/gen-css-identifier/actions) ![Coverage](https://github.com/dm-kamaev/gen-css-identifier/blob/master/badges/coverage.svg?v1) [![Context7](https://img.shields.io/badge/Docs-Context7-0b2540)](https://context7.com/dm-kamaev/gen-css-identifier)
 
 
 Library for generation short and unique identifiers: class name or id. This package is allow can generation unlimited number of identifier with minimal costs of CPU. Length of identifier dependent of size alphabet. The more characters there are in the alphabet, the longer the identifier will remain the shortest.
@@ -57,11 +57,11 @@ const GenCssIdentifier = require('@ignis-web/gen-css-identifier');
 
 // generator class for html
 const generator = new GenCssIdentifier('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', { notStartsWith: '0123456789' }); // { notStartsWith: [ '0', '1', '2', ... ] }
-genClassName.next(); // a
+generator.next(); // a
 ...
-genClassName.next(); // a0
+generator.next(); // a0
 ...
-genClassName.next(); // b4
+generator.next(); // b4
 ```
 
 If you want getting the same value for specific identifier. You can use method `getFor`:
