@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "@ignis-web/gen-css-identifier",
-  "description": "Generates short and unique identifiers for css class names and dom ids by counting over a custom alphabet (like a positional number system). Unlimited output at minimal cost of CPU — identifier length depends only on alphabet size. Supports prefix, except-list filtering, stable getFor(key) mapping and notStartsWith so identifiers obey the W3C rule that a css class or id can't start with a digit. Zero dependencies, works in Node.js and browsers.",
+  "description": "Generates short and unique identifiers for css class names and dom ids by counting over a custom alphabet (like a positional number system). Unlimited output at minimal cost of CPU — identifier length depends only on alphabet size. Supports prefix, except-list filtering, stable getFor(key) mapping and notStartsWith so identifiers obey the W3C rule that a css class or id can't start with a digit. Constructor validation throws a public GenCssIdentifierError. Zero dependencies, works in Node.js and browsers. Used by @ignis-web/server-component.",
   "excludeFolders": ["coverage", "badges"]
 }
